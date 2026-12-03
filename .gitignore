@@ -1,4 +1,5 @@
 data
+bonData
 .vscode
 .venv
 *.npz

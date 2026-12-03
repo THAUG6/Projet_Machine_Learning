@@ -6,11 +6,11 @@ import numpy as np
 from sklearn.metrics import accuracy_score, classification_report, f1_score
 from sklearn.model_selection import LeaveOneGroupOut
 
-DATA_HOME = Path(r"data\GuitarSet")
+DATA_HOME = Path(r"bonData")
 OUTPUT_FILE = Path("dataset_fenetres.npz")
 SAMPLING_RATE = 44100
 WINDOW_SEC = 0.5 # on garde tu les durée de fenetre constante ??
-HOP_SEC = 0.1
+HOP_SEC = 0.01
 N_FFT = 16384
 TEST_PLAYER = "05"
 
@@ -43,6 +43,7 @@ def chord_in_window(intervals, labels, t0, t1):
 
 def build_dataset():
     guitarset = mirdata.initialize("guitarset", data_home=str(DATA_HOME))
+    guitarset.download(["index"])
     tracks = guitarset.load_tracks()
 
     X, y, players, styles, track_ids, t_starts, audio_paths = [], [], [], [], [], [], []
