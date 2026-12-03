@@ -9,7 +9,7 @@ from sklearn.model_selection import LeaveOneGroupOut
 DATA_HOME = Path(r"bonData")
 OUTPUT_FILE = Path("dataset_fenetres.npz")
 SAMPLING_RATE = 44100
-WINDOW_SEC = 0.5 # on garde tu les durée de fenetre constante ??
+WINDOW_SEC = 0.2 # on garde tu les durée de fenetre constante ??
 HOP_SEC = 0.01
 N_FFT = 16384
 TEST_PLAYER = "05"
