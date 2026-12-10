@@ -5,6 +5,7 @@ import librosa
 import numpy as np
 from sklearn.metrics import accuracy_score, classification_report, f1_score
 from sklearn.model_selection import LeaveOneGroupOut
+from scipy.ndimage import uniform_filter1d
 
 DATA_HOME = Path(r"data\GuitarSet")
 OUTPUT_FILE = Path("dataset_fenetres.npz")
@@ -103,6 +104,15 @@ def evaluate(y_true, y_pred, nom_modele=""):
     print(classification_report(y_true, y_pred, zero_division=0))
     return {"accuracy": acc, "f1_macro": f1}
 
+def lisser_vote(y_pred, tracks, classes, k=9):
+    """Vote majoritaire sur k fenêtres consécutives, piste par piste."""
+    idx = np.searchsorted(classes, y_pred)
+    one_hot = np.eye(len(classes))[idx]
+    votes = np.zeros_like(one_hot)
+    for piste in set(tracks):
+        m = tracks == piste
+        votes[m] = uniform_filter1d(one_hot[m], size=k, axis=0, mode="nearest")
+    return classes[votes.argmax(axis=1)]
 
 if __name__ == "__main__":
     build_dataset()
