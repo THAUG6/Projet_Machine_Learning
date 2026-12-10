@@ -1,0 +1,27 @@
+{
+  "GuitarSet -> isolated chords": {
+    "svm": {
+      "accuracy": 0.6367654986522912,
+      "clip_accuracy": 0.8435374149659864
+    },
+    "forest": {
+      "accuracy": 0.6848517520215633,
+      "clip_accuracy": 0.8095238095238095
+    },
+    "mlp": {
+      "accuracy": 0.7270080862533693,
+      "clip_accuracy": 0.8707482993197279
+    }
+  },
+  "isolated chords -> GuitarSet": {
+    "svm": {
+      "accuracy": 0.33770076077768385
+    },
+    "forest": {
+      "accuracy": 0.3543956043956044
+    },
+    "mlp": {
+      "accuracy": 0.4540363482671175
+    }
+  }
+}
