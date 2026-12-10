@@ -3,3 +3,4 @@ data
 .venv
 *.pth
 *.pkl
+bonData
