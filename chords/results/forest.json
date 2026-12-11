@@ -725,7 +725,7 @@
   "n_features": 47,
   "n_parameters": 50112086,
   "ops_per_inference": 9129.997464074386,
-  "latency_single_ms": 5.382450000070094,
-  "latency_batch_us": 59.48998309388934,
-  "train_time_s": 5.456383500000811
+  "latency_single_ms": 19.488849997287616,
+  "latency_batch_us": 65.63557692241194,
+  "train_time_s": 14.583734100000584
 }

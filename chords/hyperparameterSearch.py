@@ -141,6 +141,8 @@ def run_parallel(model, jobs, state, stage, data, n_jobs):
 
 
 def search(model, configs, state, data, top, n_jobs):
+    if DEFAULTS[model] not in configs:  # the defaults need a screening score too
+        configs = configs + [DEFAULTS[model]]
     print(f"\n=== {model}: {len(configs)} configurations ===", flush=True)
     run_parallel(model, [(c, TRAIN[:4], TRAIN[4:], "") for c in configs],
                  state, "screen", data, n_jobs)

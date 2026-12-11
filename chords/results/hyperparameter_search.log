@@ -1,2 +1,158 @@
 
 === svm: 25 configurations ===
+  svm screen: 10/25 (198 s)
+  svm screen: 20/25 (423 s)
+  svm screen: 25/25 (600 s)
+  svm cv: 10/20 (138 s)
+  svm cv: 20/20 (259 s)
+
+svm finalists (validation 04 | CV mean over players 00-04 | CV per player):
+   68.9 |  70.4 | 69.5 77.6 66.2 69.7 68.9 | C=1.0, gamma=0.01 <- best
+   68.9 |  70.3 | 68.8 77.6 66.0 70.1 68.9 | C=1.0, gamma=scale
+   68.8 |  70.3 | 70.1 77.6 65.6 69.5 68.8 | C=3.0, gamma=0.003
+   67.7 |  68.1 | 66.7 75.2 61.9 69.1 67.7 | C=10.0, gamma=scale <- default
+svm test (player 05): default 70.54% -> best 73.49%
+
+=== forest: 36 configurations ===
+  forest screen: 1/36 (6 s)
+  forest screen: 2/36 (11 s)
+  forest screen: 3/36 (17 s)
+  forest screen: 4/36 (22 s)
+  forest screen: 5/36 (27 s)
+  forest screen: 6/36 (31 s)
+  forest screen: 7/36 (45 s)
+  forest screen: 8/36 (56 s)
+  forest screen: 9/36 (68 s)
+  forest screen: 10/36 (79 s)
+  forest screen: 11/36 (91 s)
+  forest screen: 12/36 (100 s)
+  forest screen: 13/36 (127 s)
+  forest screen: 14/36 (149 s)
+  forest screen: 15/36 (174 s)
+  forest screen: 16/36 (195 s)
+  forest screen: 17/36 (216 s)
+  forest screen: 18/36 (235 s)
+  forest screen: 19/36 (251 s)
+  forest screen: 20/36 (266 s)
+  forest screen: 21/36 (281 s)
+  forest screen: 22/36 (295 s)
+  forest screen: 23/36 (308 s)
+  forest screen: 24/36 (320 s)
+  forest screen: 25/36 (358 s)
+  forest screen: 26/36 (390 s)
+  forest screen: 27/36 (424 s)
+  forest screen: 28/36 (453 s)
+  forest screen: 29/36 (483 s)
+  forest screen: 30/36 (509 s)
+  forest screen: 31/36 (587 s)
+  forest screen: 32/36 (648 s)
+  forest screen: 33/36 (719 s)
+  forest screen: 34/36 (777 s)
+  forest screen: 35/36 (839 s)
+  forest screen: 36/36 (894 s)
+  forest cv: 1/20 (41 s)
+  forest cv: 2/20 (77 s)
+  forest cv: 3/20 (118 s)
+  forest cv: 4/20 (157 s)
+  forest cv: 5/20 (196 s)
+  forest cv: 6/20 (214 s)
+  forest cv: 7/20 (229 s)
+  forest cv: 8/20 (247 s)
+  forest cv: 9/20 (263 s)
+  forest cv: 10/20 (280 s)
+  forest cv: 11/20 (362 s)
+  forest cv: 12/20 (435 s)
+  forest cv: 13/20 (516 s)
+  forest cv: 14/20 (629 s)
+  forest cv: 15/20 (737 s)
+  forest cv: 16/20 (754 s)
+  forest cv: 17/20 (773 s)
+  forest cv: 18/20 (792 s)
+  forest cv: 19/20 (808 s)
+  forest cv: 20/20 (824 s)
+
+forest finalists (validation 04 | CV mean over players 00-04 | CV per player):
+   65.3 |  66.5 | 62.0 75.9 62.0 67.4 65.3 | n_estimators=300, max_features=0.3, min_samples_leaf=1, max_depth=None
+   65.2 |  66.9 | 62.4 75.9 62.7 68.1 65.2 | n_estimators=300, max_features=sqrt, min_samples_leaf=1, max_depth=None <- best
+   65.2 |  65.8 | 60.8 75.1 61.6 66.6 65.2 | n_estimators=300, max_features=0.6, min_samples_leaf=1, max_depth=None
+Traceback (most recent call last):
+  File "C:\Users\Alexandre\Documents\GitHub\Projet_Machine_Learning\chords\hyperparameterSearch.py", line 254, in <module>
+    main()
+  File "C:\Users\Alexandre\Documents\GitHub\Projet_Machine_Learning\chords\hyperparameterSearch.py", line 241, in main
+    print(f"  {state.get('screen', model, c) * 100:5.1f} | {np.mean(scores) * 100:5.1f} | "
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+TypeError: unsupported operand type(s) for *: 'NoneType' and 'int'
+
+=== svm: 25 configurations ===
+
+svm finalists (validation 04 | CV mean over players 00-04 | CV per player):
+   68.9 |  70.4 | 69.5 77.6 66.2 69.7 68.9 | C=1.0, gamma=0.01 <- best
+   68.9 |  70.3 | 68.8 77.6 66.0 70.1 68.9 | C=1.0, gamma=scale
+   68.8 |  70.3 | 70.1 77.6 65.6 69.5 68.8 | C=3.0, gamma=0.003
+   67.7 |  68.1 | 66.7 75.2 61.9 69.1 67.7 | C=10.0, gamma=scale <- default
+svm test (player 05): default 70.54% -> best 73.49%
+
+=== forest: 37 configurations ===
+  forest screen: 1/1 (17 s)
+
+forest finalists (validation 04 | CV mean over players 00-04 | CV per player):
+   65.3 |  66.5 | 62.0 75.9 62.0 67.4 65.3 | n_estimators=300, max_features=0.3, min_samples_leaf=1, max_depth=None
+   65.2 |  66.9 | 62.4 75.9 62.7 68.1 65.2 | n_estimators=300, max_features=sqrt, min_samples_leaf=1, max_depth=None <- best
+   65.2 |  65.8 | 60.8 75.1 61.6 66.6 65.2 | n_estimators=300, max_features=0.6, min_samples_leaf=1, max_depth=None
+   65.2 |  66.8 | 62.5 75.8 62.7 68.0 65.2 | n_estimators=200, max_features=sqrt, min_samples_leaf=1, max_depth=None <- default
+forest test (player 05): default 70.28% -> best 70.28%
+
+=== mlp: 24 configurations ===
+  mlp screen: 1/24 (47 s)
+  mlp screen: 2/24 (142 s)
+  mlp screen: 3/24 (146 s)
+  mlp screen: 4/24 (256 s)
+  mlp screen: 5/24 (283 s)
+  mlp screen: 6/24 (335 s)
+  mlp screen: 7/24 (346 s)
+  mlp screen: 8/24 (365 s)
+  mlp screen: 9/24 (368 s)
+  mlp screen: 10/24 (448 s)
+  mlp screen: 11/24 (518 s)
+  mlp screen: 12/24 (689 s)
+  mlp screen: 13/24 (775 s)
+  mlp screen: 14/24 (842 s)
+  mlp screen: 15/24 (952 s)
+  mlp screen: 16/24 (1045 s)
+  mlp screen: 17/24 (1065 s)
+  mlp screen: 18/24 (1071 s)
+  mlp screen: 19/24 (1118 s)
+  mlp screen: 20/24 (1236 s)
+  mlp screen: 21/24 (1527 s)
+  mlp screen: 22/24 (1651 s)
+  mlp screen: 23/24 (1780 s)
+  mlp screen: 24/24 (1863 s)
+  mlp cv: 1/20 (73 s)
+  mlp cv: 2/20 (154 s)
+  mlp cv: 3/20 (227 s)
+  mlp cv: 4/20 (300 s)
+  mlp cv: 5/20 (373 s)
+  mlp cv: 6/20 (393 s)
+  mlp cv: 7/20 (413 s)
+  mlp cv: 8/20 (432 s)
+  mlp cv: 9/20 (452 s)
+  mlp cv: 10/20 (472 s)
+  mlp cv: 11/20 (517 s)
+  mlp cv: 12/20 (561 s)
+  mlp cv: 13/20 (607 s)
+  mlp cv: 14/20 (652 s)
+  mlp cv: 15/20 (697 s)
+  mlp cv: 16/20 (724 s)
+  mlp cv: 17/20 (750 s)
+  mlp cv: 18/20 (777 s)
+  mlp cv: 19/20 (804 s)
+  mlp cv: 20/20 (831 s)
+
+mlp finalists (validation 04 | CV mean over players 00-04 | CV per player):
+   70.5 |  71.7 | 73.0 78.1 66.2 70.7 70.5 | hidden=[512, 256, 128], dropout=0.3, epochs=40, batch_size=128, lr=0.0003, weight_decay=0.0 <- best
+   70.3 |  71.5 | 72.6 78.2 66.1 70.3 70.3 | hidden=[512, 256], dropout=0.5, epochs=20, batch_size=512, lr=0.003, weight_decay=0.0
+   70.2 |  71.6 | 72.8 78.5 66.2 70.5 70.2 | hidden=[512, 256, 128], dropout=0.5, epochs=40, batch_size=512, lr=0.003, weight_decay=0.001
+   70.0 |  71.5 | 72.7 78.0 66.1 70.7 70.0 | hidden=[256, 128], dropout=0.3, epochs=40, batch_size=256, lr=0.001, weight_decay=0.0001 <- default
+mlp test (player 05): default 72.87% -> best 73.30%
+
+Saved C:\Users\Alexandre\Documents\GitHub\Projet_Machine_Learning\chords\results\hyperparameter_search.png

@@ -726,7 +726,7 @@
   "n_support_vectors": 23456,
   "n_parameters": 1665770,
   "ops_per_inference": 4480790.0,
-  "latency_single_ms": 1.639699999941513,
-  "latency_batch_us": 1435.1661136939563,
-  "train_time_s": 19.2318937
+  "latency_single_ms": 4.060850005771499,
+  "latency_batch_us": 3587.31888207904,
+  "train_time_s": 89.36522049999621
 }
