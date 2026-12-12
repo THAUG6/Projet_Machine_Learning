@@ -156,3 +156,207 @@ mlp finalists (validation 04 | CV mean over players 00-04 | CV per player):
 mlp test (player 05): default 72.87% -> best 73.30%
 
 Saved C:\Users\Alexandre\Documents\GitHub\Projet_Machine_Learning\chords\results\hyperparameter_search.png
+
+=== svm: 35 configurations ===
+  svm screen: 10/10 (260 s)
+
+svm finalists (validation 04 | CV mean over players 00-04 | CV per player):
+   68.9 |  70.4 | 69.5 77.6 66.2 69.7 68.9 | C=1.0, gamma=0.01 <- best
+   68.9 |  70.3 | 68.8 77.6 66.0 70.1 68.9 | C=1.0, gamma=scale
+   68.8 |  70.3 | 70.1 77.6 65.6 69.5 68.8 | C=3.0, gamma=0.003
+   67.7 |  68.1 | 66.7 75.2 61.9 69.1 67.7 | C=10.0, gamma=scale <- default
+svm test (player 05): default 70.54% -> best 73.49%
+
+=== forest: 37 configurations ===
+
+forest finalists (validation 04 | CV mean over players 00-04 | CV per player):
+   65.3 |  66.5 | 62.0 75.9 62.0 67.4 65.3 | n_estimators=300, max_features=0.3, min_samples_leaf=1, max_depth=None
+   65.2 |  66.9 | 62.4 75.9 62.7 68.1 65.2 | n_estimators=300, max_features=sqrt, min_samples_leaf=1, max_depth=None <- best
+   65.2 |  65.8 | 60.8 75.1 61.6 66.6 65.2 | n_estimators=300, max_features=0.6, min_samples_leaf=1, max_depth=None
+   65.2 |  66.8 | 62.5 75.8 62.7 68.0 65.2 | n_estimators=200, max_features=sqrt, min_samples_leaf=1, max_depth=None <- default
+forest test (player 05): default 70.28% -> best 70.28%
+
+=== mlp: 24 configurations ===
+
+mlp finalists (validation 04 | CV mean over players 00-04 | CV per player):
+   70.5 |  71.7 | 73.0 78.1 66.2 70.7 70.5 | hidden=[512, 256, 128], dropout=0.3, epochs=40, batch_size=128, lr=0.0003, weight_decay=0.0 <- best
+   70.3 |  71.5 | 72.6 78.2 66.1 70.3 70.3 | hidden=[512, 256], dropout=0.5, epochs=20, batch_size=512, lr=0.003, weight_decay=0.0
+   70.2 |  71.6 | 72.8 78.5 66.2 70.5 70.2 | hidden=[512, 256, 128], dropout=0.5, epochs=40, batch_size=512, lr=0.003, weight_decay=0.001
+   70.0 |  71.5 | 72.7 78.0 66.1 70.7 70.0 | hidden=[256, 128], dropout=0.3, epochs=40, batch_size=256, lr=0.001, weight_decay=0.0001 <- default
+mlp test (player 05): default 72.87% -> best 73.30%
+
+Saved C:\Users\Alexandre\Documents\GitHub\Projet_Machine_Learning\chords\results\hyperparameter_search.png
+
+=== svm: 78 configurations ===
+  svm screen: 10/77 (498 s)
+  svm screen: 20/77 (922 s)
+  svm screen: 30/77 (1333 s)
+  svm screen: 40/77 (1725 s)
+  svm screen: 50/77 (2072 s)
+  svm screen: 60/77 (2253 s)
+  svm screen: 70/77 (2531 s)
+  svm screen: 77/77 (3123 s)
+  svm cv: 10/15 (149 s)
+  svm cv: 15/15 (258 s)
+
+svm finalists (validation 04 | CV mean over players 00-04 | CV per player):
+   69.3 |  69.6 | 70.1 77.6 63.1 68.1 69.3 | C=1000.0, sigma=256.0
+   69.2 |  69.8 | 70.3 77.6 63.7 68.3 69.2 | C=100.0, sigma=64.0 <- best
+   69.0 |  69.7 | 70.4 77.3 63.2 68.4 69.0 | C=1000.0, sigma=128.0
+   67.7 |  68.1 | 66.7 75.2 61.9 69.1 67.7 | C=10.0, gamma=scale <- default
+svm test (player 05): default 70.54% -> best 72.73%
+
+=== forest: 37 configurations ===
+
+forest finalists (validation 04 | CV mean over players 00-04 | CV per player):
+   65.3 |  66.5 | 62.0 75.9 62.0 67.4 65.3 | n_estimators=300, max_features=0.3, min_samples_leaf=1, max_depth=None
+   65.2 |  66.9 | 62.4 75.9 62.7 68.1 65.2 | n_estimators=300, max_features=sqrt, min_samples_leaf=1, max_depth=None <- best
+   65.2 |  65.8 | 60.8 75.1 61.6 66.6 65.2 | n_estimators=300, max_features=0.6, min_samples_leaf=1, max_depth=None
+   65.2 |  66.8 | 62.5 75.8 62.7 68.0 65.2 | n_estimators=200, max_features=sqrt, min_samples_leaf=1, max_depth=None <- default
+forest test (player 05): default 70.28% -> best 70.28%
+
+=== mlp: 24 configurations ===
+
+mlp finalists (validation 04 | CV mean over players 00-04 | CV per player):
+   70.5 |  71.7 | 73.0 78.1 66.2 70.7 70.5 | hidden=[512, 256, 128], dropout=0.3, epochs=40, batch_size=128, lr=0.0003, weight_decay=0.0 <- best
+   70.3 |  71.5 | 72.6 78.2 66.1 70.3 70.3 | hidden=[512, 256], dropout=0.5, epochs=20, batch_size=512, lr=0.003, weight_decay=0.0
+   70.2 |  71.6 | 72.8 78.5 66.2 70.5 70.2 | hidden=[512, 256, 128], dropout=0.5, epochs=40, batch_size=512, lr=0.003, weight_decay=0.001
+   70.0 |  71.5 | 72.7 78.0 66.1 70.7 70.0 | hidden=[256, 128], dropout=0.3, epochs=40, batch_size=256, lr=0.001, weight_decay=0.0001 <- default
+mlp test (player 05): default 72.87% -> best 73.30%
+
+Saved C:\Users\Alexandre\Documents\GitHub\Projet_Machine_Learning\chords\results\hyperparameter_search.png
+
+=== svm: 78 configurations ===
+
+svm finalists (validation 04 | CV mean over players 00-04 | CV per player):
+   69.3 |  69.6 | 70.1 77.6 63.1 68.1 69.3 | C=1000.0, sigma=256.0
+   69.2 |  69.8 | 70.3 77.6 63.7 68.3 69.2 | C=100.0, sigma=64.0 <- best
+   69.0 |  69.7 | 70.4 77.3 63.2 68.4 69.0 | C=1000.0, sigma=128.0
+   67.7 |  68.1 | 66.7 75.2 61.9 69.1 67.7 | C=10.0, gamma=scale <- default
+svm test (player 05): default 70.54% -> best 72.73%
+
+=== forest: 43 configurations ===
+  forest screen: 1/42 (4 s)
+  forest screen: 2/42 (7 s)
+  forest screen: 3/42 (9 s)
+  forest screen: 4/42 (11 s)
+  forest screen: 5/42 (13 s)
+  forest screen: 6/42 (15 s)
+  forest screen: 7/42 (20 s)
+  forest screen: 8/42 (24 s)
+  forest screen: 9/42 (28 s)
+  forest screen: 10/42 (32 s)
+  forest screen: 11/42 (35 s)
+  forest screen: 12/42 (38 s)
+  forest screen: 13/42 (46 s)
+  forest screen: 14/42 (54 s)
+  forest screen: 15/42 (61 s)
+  forest screen: 16/42 (67 s)
+  forest screen: 17/42 (74 s)
+  forest screen: 18/42 (80 s)
+  forest screen: 19/42 (92 s)
+  forest screen: 20/42 (104 s)
+  forest screen: 21/42 (115 s)
+  forest screen: 22/42 (125 s)
+  forest screen: 23/42 (134 s)
+  forest screen: 24/42 (142 s)
+  forest screen: 25/42 (166 s)
+  forest screen: 26/42 (188 s)
+  forest screen: 27/42 (210 s)
+  forest screen: 28/42 (231 s)
+  forest screen: 29/42 (249 s)
+  forest screen: 30/42 (264 s)
+  forest screen: 31/42 (307 s)
+  forest screen: 32/42 (348 s)
+  forest screen: 33/42 (386 s)
+  forest screen: 34/42 (424 s)
+  forest screen: 35/42 (457 s)
+  forest screen: 36/42 (486 s)
+  forest screen: 37/42 (577 s)
+  forest screen: 38/42 (667 s)
+  forest screen: 39/42 (750 s)
+  forest screen: 40/42 (826 s)
+  forest screen: 41/42 (895 s)
+  forest screen: 42/42 (955 s)
+  forest cv: 1/10 (24 s)
+  forest cv: 2/10 (46 s)
+  forest cv: 3/10 (70 s)
+  forest cv: 4/10 (92 s)
+  forest cv: 5/10 (116 s)
+  forest cv: 6/10 (128 s)
+  forest cv: 7/10 (139 s)
+  forest cv: 8/10 (152 s)
+  forest cv: 9/10 (164 s)
+  forest cv: 10/10 (175 s)
+
+forest finalists (validation 04 | CV mean over players 00-04 | CV per player):
+   65.2 |  66.7 | 62.2 75.9 62.7 67.7 65.2 | n_estimators=200, max_features=12, min_samples_leaf=1, max_depth=None
+   65.2 |  66.8 | 62.5 75.8 62.7 68.0 65.2 | n_estimators=200, max_features=6, min_samples_leaf=1, max_depth=None <- best
+   65.2 |  66.8 | 62.5 75.8 62.7 68.0 65.2 | n_estimators=200, max_features=sqrt, min_samples_leaf=1, max_depth=None <- default
+forest test (player 05): default 70.28% -> best 70.28%
+
+=== mlp: 24 configurations ===
+
+mlp finalists (validation 04 | CV mean over players 00-04 | CV per player):
+   70.5 |  71.7 | 73.0 78.1 66.2 70.7 70.5 | hidden=[512, 256, 128], dropout=0.3, epochs=40, batch_size=128, lr=0.0003, weight_decay=0.0 <- best
+   70.3 |  71.5 | 72.6 78.2 66.1 70.3 70.3 | hidden=[512, 256], dropout=0.5, epochs=20, batch_size=512, lr=0.003, weight_decay=0.0
+   70.2 |  71.6 | 72.8 78.5 66.2 70.5 70.2 | hidden=[512, 256, 128], dropout=0.5, epochs=40, batch_size=512, lr=0.003, weight_decay=0.001
+   70.0 |  71.5 | 72.7 78.0 66.1 70.7 70.0 | hidden=[256, 128], dropout=0.3, epochs=40, batch_size=256, lr=0.001, weight_decay=0.0001 <- default
+mlp test (player 05): default 72.87% -> best 73.30%
+
+Saved C:\Users\Alexandre\Documents\GitHub\Projet_Machine_Learning\chords\results\hyperparameter_search.png
+C:\Users\Alexandre\Documents\GitHub\Projet_Machine_Learning\chords\hyperparameterSearch.py:286: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+
+=== svm: 78 configurations ===
+
+svm finalists (validation 04 | CV mean over players 00-04 | CV per player):
+   69.3 |  69.6 | 70.1 77.6 63.1 68.1 69.3 | C=1000.0, sigma=256.0
+   69.2 |  69.8 | 70.3 77.6 63.7 68.3 69.2 | C=100.0, sigma=64.0 <- best
+   69.0 |  69.7 | 70.4 77.3 63.2 68.4 69.0 | C=1000.0, sigma=128.0
+   67.7 |  68.1 | 66.7 75.2 61.9 69.1 67.7 | C=10.0, gamma=scale <- default
+svm test (player 05): default 70.54% -> best 72.73%
+
+=== forest: 36 configurations ===
+  forest screen: 1/30 (2 s)
+  forest screen: 2/30 (7 s)
+  forest screen: 3/30 (13 s)
+  forest screen: 4/30 (21 s)
+  forest screen: 5/30 (23 s)
+  forest screen: 6/30 (30 s)
+  forest screen: 7/30 (40 s)
+  forest screen: 8/30 (51 s)
+  forest screen: 9/30 (55 s)
+  forest screen: 10/30 (67 s)
+  forest screen: 11/30 (84 s)
+  forest screen: 12/30 (104 s)
+  forest screen: 13/30 (110 s)
+  forest screen: 14/30 (127 s)
+  forest screen: 15/30 (150 s)
+  forest screen: 16/30 (178 s)
+  forest screen: 17/30 (186 s)
+  forest screen: 18/30 (201 s)
+  forest screen: 19/30 (223 s)
+  forest screen: 20/30 (252 s)
+  forest screen: 21/30 (289 s)
+  forest screen: 22/30 (299 s)
+  forest screen: 23/30 (317 s)
+  forest screen: 24/30 (345 s)
+  forest screen: 25/30 (380 s)
+  forest screen: 26/30 (425 s)
+  forest screen: 27/30 (437 s)
+  forest screen: 28/30 (470 s)
+  forest screen: 29/30 (513 s)
+  forest screen: 30/30 (565 s)
+  forest cv: 1/15 (37 s)
+  forest cv: 2/15 (71 s)
+  forest cv: 3/15 (108 s)
+  forest cv: 4/15 (143 s)
+  forest cv: 5/15 (179 s)
+  forest cv: 6/15 (202 s)
+  forest cv: 7/15 (222 s)
+  forest cv: 8/15 (246 s)
+  forest cv: 9/15 (267 s)
+  forest cv: 10/15 (289 s)
+  forest cv: 11/15 (326 s)
+  forest cv: 12/15 (359 s)

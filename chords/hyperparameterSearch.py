@@ -43,15 +43,34 @@ DEFAULTS = {
 }
 
 
+# RBF kernel exp(-||x - x'||^2 / (2 sigma^2)), i.e. gamma = 1 / (2 sigma^2), on the
+# standardised features. SIGMA_MIN is the 1st percentile of the distances between
+# training windows (players 00-04, 5000 random windows): only 1 % of pairs are closer.
+SIGMA_MIN = 4.0
+SVM_CS = [10.0 ** k for k in range(-5, 6)]
+SVM_SIGMAS = [SIGMA_MIN * 2 ** k for k in range(7)]  # sigma_min ... 64 sigma_min
+SVM_MAX_ITER = 10_000_000  # so that a huge C cannot block the search for hours
+
+
 def svm_grid():
-    return [{"C": C, "gamma": g} for C, g in itertools.product(
-        [1.0, 3.0, 10.0, 30.0, 100.0], [0.003, 0.01, "scale", 0.05, 0.1])]
+    return [{"C": C, "sigma": s} for C, s in itertools.product(SVM_CS, SVM_SIGMAS)]
+
+
+def svm_gamma(config):
+    if "sigma" in config:
+        return 1 / (2 * config["sigma"] ** 2)
+    return config["gamma"]
+
+
+# Only max_features and n_estimators vary; leaves of 1 window and no depth limit (the
+# best in the earlier searches). max_features 6 is what "sqrt" gives (int(sqrt(47))).
+FOREST_FEATURES = [1, 2, 4, 6, 8, 10, 12]
+FOREST_TREES = [100, 200, 300, 400, 500]
 
 
 def forest_grid():
-    return [{"n_estimators": n, "max_features": f, "min_samples_leaf": leaf, "max_depth": d}
-            for n, f, leaf, d in itertools.product(
-                [100, 300], ["sqrt", 0.3, 0.6], [1, 3, 10], [None, 20])]
+    return [{"n_estimators": n, "max_features": f, "min_samples_leaf": 1, "max_depth": None}
+            for f, n in itertools.product(FOREST_FEATURES, FOREST_TREES)]
 
 
 def mlp_grid(n, seed=0):
@@ -78,7 +97,8 @@ def key(config):
 def fit_predict(model, config, X_train, y_train, X_eval):
     if model == "svm":
         m = make_pipeline(StandardScaler(),
-                          SVC(C=config["C"], gamma=config["gamma"], cache_size=200))
+                          SVC(C=config["C"], gamma=svm_gamma(config), cache_size=200,
+                              max_iter=SVM_MAX_ITER))
         return m.fit(X_train, y_train).predict(X_eval)
     if model == "forest":
         m = RandomForestClassifier(n_jobs=-1, random_state=0, **config)
@@ -177,19 +197,31 @@ def plot(results, state):
             ax.axis("off")
             continue
         r = results[model]
-        if model == "svm":  # C x gamma heat map of validation accuracy
-            Cs = sorted({c["C"] for c in r["ranked"]})
-            gammas = [0.003, 0.01, "scale", 0.05, 0.1]
-            grid = np.array([[state.get("screen", "svm", {"C": C, "gamma": g}) * 100
-                              for g in gammas] for C in Cs])
+        if model == "svm":  # C x sigma heat map of validation accuracy
+            grid = np.array([[state.get("screen", "svm", {"C": C, "sigma": s}) * 100
+                              for s in SVM_SIGMAS] for C in SVM_CS])
+            im = ax.imshow(grid, cmap="viridis", aspect="auto")
+            for i, j in np.ndindex(grid.shape):
+                ax.text(j, i, f"{grid[i, j]:.1f}", ha="center", va="center", fontsize=7,
+                        color="white" if grid[i, j] < grid.max() - 10 else "black")
+            ax.set_xticks(range(len(SVM_SIGMAS)),
+                          [f"{2 ** k}σmin\n{s:g}" for k, s in enumerate(SVM_SIGMAS)])
+            ax.set_yticks(range(len(SVM_CS)), [f"1e{k}" for k in range(-5, 6)])
+            ax.set_xlabel(f"sigma (gamma = 1 / (2 sigma^2), sigma_min = {SIGMA_MIN:g})")
+            ax.set_ylabel("C")
+            fig.colorbar(im, ax=ax, label="validation accuracy, player 04 (%)")
+        elif model == "forest":  # n_estimators x max_features heat map
+            grid = np.array([[state.get("screen", "forest", {
+                "n_estimators": n, "max_features": f, "min_samples_leaf": 1,
+                "max_depth": None}) * 100 for f in FOREST_FEATURES] for n in FOREST_TREES])
             im = ax.imshow(grid, cmap="viridis", aspect="auto")
             for i, j in np.ndindex(grid.shape):
                 ax.text(j, i, f"{grid[i, j]:.1f}", ha="center", va="center", fontsize=8,
                         color="white" if grid[i, j] < grid.max() - 2 else "black")
-            ax.set_xticks(range(len(gammas)), [str(g) for g in gammas])
-            ax.set_yticks(range(len(Cs)), [str(C) for C in Cs])
-            ax.set_xlabel("gamma ('scale' = 1 / (47 x variance) = 1/47 after scaling)")
-            ax.set_ylabel("C")
+            ax.set_xticks(range(len(FOREST_FEATURES)), [str(f) for f in FOREST_FEATURES])
+            ax.set_yticks(range(len(FOREST_TREES)), [str(n) for n in FOREST_TREES])
+            ax.set_xlabel("max_features (6 = sqrt), min_samples_leaf 1, no depth limit")
+            ax.set_ylabel("n_estimators (trees)")
             fig.colorbar(im, ax=ax, label="validation accuracy, player 04 (%)")
         else:  # validation accuracy of every configuration, sorted
             vals = sorted((state.get("screen", model, c) * 100 for c in r["ranked"]),
