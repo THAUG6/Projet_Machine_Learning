@@ -17,11 +17,9 @@ def french_label(name):
     return f"{root} {'maj' if quality == 'maj' else 'min'}"
 
 
-def main():
-    with open(os.path.join(cd.RESULTS_DIR, "mlp.json")) as f:
-        result = json.load(f)
-
-    cm = np.array(result["confusion_matrix"], dtype=float)
+def plot_confusion(counts, name):
+    """Matrice de confusion (comptes) -> results/<name>.png et .pdf, en % de la vraie classe."""
+    cm = np.array(counts, dtype=float)
     cm = 100 * cm / np.maximum(cm.sum(axis=1, keepdims=True), 1)  # % de chaque vraie classe
     labels = [french_label(c) for c in cd.CLASS_NAMES]
     ticks = np.arange(len(labels))
@@ -40,9 +38,15 @@ def main():
     cbar.ax.tick_params(labelsize=22)
 
     for ext in ("png", "pdf"):  # le PDF est vectoriel, net à toutes les tailles
-        path = os.path.join(cd.RESULTS_DIR, f"mlp_confusion_matrix.{ext}")
+        path = os.path.join(cd.RESULTS_DIR, f"{name}.{ext}")
         fig.savefig(path, dpi=150, bbox_inches="tight")
         print(f"Saved {path}")
+    plt.close(fig)
+
+
+def main():
+    with open(os.path.join(cd.RESULTS_DIR, "mlp.json")) as f:
+        plot_confusion(json.load(f)["confusion_matrix"], "mlp_confusion_matrix")
 
 
 if __name__ == "__main__":
