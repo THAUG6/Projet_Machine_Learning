@@ -718,8 +718,8 @@
   "vc_ecart_type": 0.05015773819505469,
   "parametres": 1753952,
   "operations": 4718012.0,
-  "latence_ms": 1.858349991380237,
-  "entrainement_s": 19.252406900021015
+  "latence_ms": 1.847300009103492,
+  "entrainement_s": 19.528243199980352
  },
  "forest": {
   "configuration": {
@@ -1442,8 +1442,8 @@
   "vc_ecart_type": 0.05472092008548723,
   "parametres": 119450510,
   "operations": 22926.9525,
-  "latence_ms": 16.19090000167489,
-  "entrainement_s": 26.92871069998364
+  "latence_ms": 15.359549986897036,
+  "entrainement_s": 25.52179780000006
  },
  "mlp": {
   "configuration": {
@@ -2172,7 +2172,7 @@
   "vc_ecart_type": 0.042704541158086425,
   "parametres": 192119,
   "operations": 384144.0,
-  "latence_ms": 0.13324999599717557,
-  "entrainement_s": 47.27257539998391
+  "latence_ms": 0.08180001168511808,
+  "entrainement_s": 46.10141149998526
  }
 }
